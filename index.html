@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuLoan Estimate</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="/manifest.webmanifest">
+
+    <!-- Application Theme -->
+    <meta name="theme-color" content="#ff963f">
+
+    <!-- Application Icon -->
+    <link rel="icon" type="image/png" href="/eu-logo-192.png">
+
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+               <img
+    src="/eu-logo-192.png"
+    alt="EuLoanEstimate Logo"
+    class="logo-image"
+>
+                <h2>EuLoan<span>Estimate</span></h2>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-heading">WORKSPACE</p>
+                <nav>
+                    <a href="#overview" class="nav-link active">
+                         <span>▦</span> Overview
+                    </a>
+                    <a href="#calculator" class="nav-link">
+                        <span>＋</span> Loan Calculator
+                    </a>
+                    <a href="#comparison" class="nav-link">
+                        <span>⇄</span> Loan Comparison
+                    </a>
+                    <a href="#history" class="nav-link">
+                         <span>◷</span> Loan History
+                    </a>
+                    <a href="#schedule" class="nav-link">
+                            <span>▤</span> Payment Schedule
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="#settings" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+                <div class="sidebar-note">
+                    <p>EuLoan Estimate</p>
+                    <small>Personal Finance Workspace</small>
+                    <small>Version 1.0</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Top Navigation -->
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <strong>Overview</strong>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        Offline Mode
+                    </div>
+                    <div class="profile-icon">LE</div>
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section" id="overview">
+                <div>
+                    <p class="eyebrow">YOUR FINANCIAL WORKSPACE</p>
+                    <h1>Manage your loans.<br>
+                        <span>Understand your payments.</span>
+                    </h1>
+                    <p class="welcome-description">
+                        Calculate, compare, and monitor your loan estimates
+                        in one place.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="decoration-circle"></div>
+                    <div class="decoration-text">SMART<br>ESTIMATES</div>
+                </div>
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span class="card-label">TOTAL LOANS</span>
+                        <span class="card-icon">▤</span>
+                    </div>
+                    <h2 id="totalLoansCard">0</h2>
+                    <p class="card-description">Saved loan records</p>
+                </div>
+
+                <div class="summary-card featured-card">
+                    <div class="card-top">
+                        <span class="card-label">MONTHLY PAYMENT</span>
+                        <span class="card-icon">₱</span>
+                    </div>
+                    <h2 id="monthlyPaymentCard">₱0.00</h2>
+                    <p class="card-description">Latest loan estimate</p>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span class="card-label">TOTAL INTEREST</span>
+                        <span class="card-icon">%</span>
+                    </div>
+                    <h2 id="totalInterestCard">₱0.00</h2>
+                    <p class="card-description">Latest estimated interest</p>
+                </div>
+            </section>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+
+                <!-- Loan Calculator -->
+                <section class="content-card calculator-card" id="calculator">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CALCULATION TOOL</p>
+                            <h2>Loan Calculator</h2>
+                            <p>
+                                Enter your loan details to calculate
+                                your estimated payments.
+                            </p>
+                        </div>
+                        <div class="heading-icon">＋</div>
+                    </div>
+
+                    <form id="loanForm">
+                        <div class="form-group">
+                            <label for="loanAmount">Loan Amount (₱)</label>
+                            <input
+                                type="number"
+                                id="loanAmount"
+                                placeholder="Enter loan amount"
+                                min="1"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="interestRate">
+                                    Annual Interest Rate (%)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="interestRate"
+                                    placeholder="Example: 12"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="duration">
+                                    Duration (Months)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="duration"
+                                    placeholder="Example: 12"
+                                    min="1"
+                                    step="1"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interestMethod">
+                                Interest Method
+                            </label>
+                            <select id="interestMethod" required>
+                                <option value="flat">Flat Interest</option>
+                                <option value="amortized">
+                                    Amortized Interest
+                                </option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="calculate-button">
+                            Calculate Loan
+                            <span>→</span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Financial Overview -->
+                <section class="content-card overview-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">YOUR FINANCES</p>
+                            <h2>Quick Overview</h2>
+                        </div>
+                    </div>
+
+                    <div class="overview-content">
+                        <div class="overview-icon">₱</div>
+                        <h3>Start with a loan estimate</h3>
+                        <p>
+                            Enter your loan information to understand
+                            your possible monthly payments and total cost.
+                        </p>
+                    </div>
+
+                    <div class="overview-footer">
+                        <span class="status-dot"></span>
+                        Your data stays on this device.
+                    </div>
+                </section>
+            </div>
+
+            <!-- Loan Comparison Section -->
+            <section class="content-card comparison-card" id="comparison">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">COMPARE YOUR OPTIONS</p>
+                        <h2>Loan Comparison</h2>
+                        <p>
+                            Compare two loans to see which has the lower
+                            estimated cost.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="comparisonForm">
+                    <div class="form-row">
+
+                        <!-- Loan A -->
+                        <div class="form-group">
+                            <h3>Loan A</h3>
+
+                            <label for="compareLoanAAmount">
+                                Loan Amount (₱)
+                            </label>
+                            <input
+                                type="number"
+                                id="compareLoanAAmount"
+                                min="1"
+                                step="0.01"
+                                placeholder="Example: 10000"
+                                required
+                            >
+
+                            <label for="compareLoanARate">
+                                Annual Interest Rate (%)
+                            </label>
+                            <input
+                                type="number"
+                                id="compareLoanARate"
+                                min="0"
+                                step="0.01"
+                                placeholder="Example: 12"
+                                required
+                            >
+
+                            <label for="compareLoanAMonths">
+                                Duration (Months)
+                            </label>
+                            <input
+                                type="number"
+                                id="compareLoanAMonths"
+                                min="1"
+                                step="1"
+                                placeholder="Example: 12"
+                                required
+                            >
+
+                            <label for="compareLoanAMethod">
+                                Interest Method
+                            </label>
+                            <select id="compareLoanAMethod" required>
+                                <option value="flat">Flat Interest</option>
+                                <option value="amortized">
+                                    Amortized Interest
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Loan B -->
+                        <div class="form-group">
+                            <h3>Loan B</h3>
+
+                            <label for="compareLoanBAmount">
+                                Loan Amount (₱)
+                            </label>
+                            <input
+                                type="number"
+                                id="compareLoanBAmount"
+                                min="1"
+                                step="0.01"
+                                placeholder="Example: 10000"
+                                required
+                            >
+
+                            <label for="compareLoanBRate">
+                                Annual Interest Rate (%)
+                            </label>
+                            <input
+                                type="number"
+                                id="compareLoanBRate"
+                                min="0"
+                                step="0.01"
+                                placeholder="Example: 10"
+                                required
+                            >
+
+                            <label for="compareLoanBMonths">
+                                Duration (Months)
+                            </label>
+                            <input
+                                type="number"
+                                id="compareLoanBMonths"
+                                min="1"
+                                step="1"
+                                placeholder="Example: 12"
+                                required
+                            >
+
+                            <label for="compareLoanBMethod">
+                                Interest Method
+                            </label>
+                            <select id="compareLoanBMethod" required>
+                                <option value="flat">Flat Interest</option>
+                                <option value="amortized">
+                                    Amortized Interest
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-button">
+                        Compare Loans <span>→</span>
+                    </button>
+                </form>
+
+                    <div id="comparisonResults">
+
+        <div class="empty-state-card">
+
+            <div class="empty-state-icon">⇄</div>
+
+            <h3>Ready to Compare?</h3>
+
+            <p>
+                Enter the details of Loan A and Loan B above.
+                We'll calculate and compare their estimated
+                monthly payments and total costs.
+            </p>
+
+        </div>
+
+    </div>
+            </section>
+
+            
+<!-- Loan History Section -->
+<section class="content-card history-card" id="history">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR SAVED RECORDS</p>
+            <h2>Loan History</h2>
+            <p>View your previously calculated loans.</p>
+        </div>
+
+        <button
+            type="button"
+            id="clearHistoryButton"
+            class="secondary-button">
+            Clear History
+        </button>
+    </div>
+
+    <div id="historyContainer">
+        <p>No saved loan records yet.</p>
+    </div>
+
+</section>
+
+
+            <!-- Payment Analytics Section -->
+            <section class="content-card analytics-card" id="analytics">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">FINANCIAL INSIGHTS</p>
+                        <h2>Payment Analytics</h2>
+                        <p>
+                            Understand your saved loan records through
+                            data and charts.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="analyticsSummary">
+                    <p>
+                        Your loan analytics will appear here once you
+                        have saved loan records.
+                    </p>
+                </div>
+
+                <div class="analytics-chart-section">
+                    <h3>Loan Amount vs Total Repayment</h3>
+                    <p>
+                        Compare the original amount borrowed with the
+                        estimated total repayment.
+                    </p>
+
+                    <div id="loanAnalyticsChart">
+                        <p>No data available yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section class="content-card results-card" id="results">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CALCULATION DETAILS</p>
+                        <h2>Loan Results</h2>
+                        <p>Your calculated loan details will appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+
+
+<!-- Payment Schedule Section -->
+<section class="content-card schedule-card" id="schedule">
+
+    <div id="paymentScheduleContainer">
+
+        <div class="empty-state-card">
+
+            <div class="empty-state-icon">▤</div>
+
+            <h3>No Payment Schedule Yet</h3>
+
+            <p>
+                You haven't calculated a loan yet.
+                Start by entering your loan details to generate
+                your monthly payment breakdown.
+            </p>
+
+            <a href="#calculator" class="calculate-button empty-state-button">
+                Go to Loan Calculator
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Settings Section -->
+<section class="content-card settings-card" id="settings">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">APPLICATION PREFERENCES</p>
+            <h2>Settings</h2>
+            <p>
+                Manage your EuLoanEstimate data and backups.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Export Loan Records -->
+    <div class="settings-option">
+
+        <h3>Backup Your Loan Records</h3>
+
+        <p>
+            Download a backup copy of your saved loan records.
+            Keep this file somewhere safe so you can restore
+            your records later.
+        </p>
+
+        <button
+            type="button"
+            id="exportLoansButton"
+            class="calculate-button"
+        >
+            Export Loan Records
+            <span>↓</span>
+        </button>
+
+    </div>
+
+
+    <hr>
+
+
+    <!-- Import Loan Records -->
+    <div class="settings-option">
+
+        <h3>Restore Loan Records</h3>
+
+        <p>
+            Select a previously exported backup file
+            to restore your saved loan records.
+        </p>
+
+        <input
+            type="file"
+            id="importLoansFile"
+            accept=".json,application/json"
+        >
+
+        <button
+            type="button"
+            id="importLoansButton"
+            class="calculate-button"
+        >
+            Import Loan Records
+            <span>↑</span>
+        </button>
+
+    </div>
+
+
+    <hr>
+
+
+    <!-- Loan Fee Management -->
+    <div class="settings-option" id="feeManagement">
+
+        <h3>Loan Fee Management</h3>
+
+        <p>
+            Add and manage additional charges for your loan estimates.
+        </p>
+
+        <form id="feeForm">
+
+            <div class="form-group">
+                <label for="feeName">Fee Name</label>
+                <input
+                    type="text"
+                    id="feeName"
+                    placeholder="Example: Processing Fee"
+                    required
+                >
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="feeType">Fee Type</label>
+                    <select id="feeType" required>
+                        <option value="fixed">Fixed Amount (₱)</option>
+                        <option value="percentage">Percentage (%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="feeValue">Fee Value</label>
+                    <input
+                        type="number"
+                        id="feeValue"
+                        min="0"
+                        step="0.01"
+                        placeholder="Example: 500"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="feeFrequency">Fee Frequency</label>
+                <select id="feeFrequency" required>
+                    <option value="one-time">One-time</option>
+                    <option value="monthly">Monthly</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="feeTreatment">
+                    How will this fee be charged?
+                </label>
+
+                <select id="feeTreatment" required>
+                    <option value="upfront">Upfront Payment</option>
+                    <option value="financed">Added to Loan</option>
+                    <option value="deducted">Deducted from Loan Proceeds</option>
+                    <option value="monthly">Added to Monthly Payment</option>
+                </select>
+            </div>
+
+            <button type="submit" class="calculate-button">
+                Add Fee <span>＋</span>
+            </button>
+
+        </form>
+
+        <div id="feeList">
+            <p>No custom fees added yet.</p>
+        </div>
+
+        <button
+            type="button"
+            id="resetFeesButton"
+            class="secondary-button"
+        >
+            Reset All Fees
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+    <p>EuLoanEstimate</p>
+    <p>For estimation purposes only.</p>
+</footer>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>EuLoanEstimate © 2026</p>
+                <p>For estimation purposes only.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

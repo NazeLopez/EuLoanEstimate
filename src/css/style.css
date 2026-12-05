@@ -1,0 +1,2274 @@
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #171717;
+    --sidebar: #1D1D1D;
+    --surface: #222222;
+    --surface-light: #2D2D2D;
+
+    --orange: #FF6B35;
+    --orange-light: #FF8A50;
+
+    --text: #F5F5F5;
+    --text-muted: #A3A3A3;
+
+    --border: #353535;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+
+/* =================================
+   2. MAIN LAYOUT
+================================= */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   3. SIDEBAR
+================================= */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+
+    background: var(--sidebar);
+
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    border-right: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 45px;
+}
+
+.logo h2 {
+    font-size: 17px;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+}
+
+.logo-image {
+    width: 45px;
+    height: 45px;
+
+    object-fit: contain;
+    display: block;
+
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.logo h2 {
+    font-size: 18px;
+}
+
+.logo h2 span {
+    color: var(--orange);
+}
+
+.nav-heading {
+    color: #777777;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    margin: 0 0 18px 12px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px;
+
+    border-radius: 9px;
+
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.nav-link span {
+    font-size: 18px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #35251F;
+    color: var(--orange-light);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-note {
+    margin-top: 25px;
+    padding: 16px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    line-height: 1.8;
+}
+
+.sidebar-note p {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.sidebar-note small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+
+/* =================================
+   4. MAIN CONTENT
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 38px;
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 10px;
+
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.breadcrumb strong {
+    color: var(--text);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    display: inline-block;
+
+    background: #F59E0B;
+    border-radius: 50%;
+}
+
+.profile-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #3B2921;
+
+    color: var(--orange-light);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   5. WELCOME SECTION
+================================= */
+
+.welcome-section {
+    min-height: 220px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 35px 40px;
+
+    margin-bottom: 25px;
+
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(255, 107, 53, 0.25),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #29201C,
+            #202020
+        );
+
+    border: 1px solid #493027;
+}
+
+.eyebrow {
+    color: var(--orange-light);
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    line-height: 1.3;
+}
+
+.welcome-section h1 span {
+    color: var(--orange-light);
+}
+
+.welcome-description {
+    color: var(--text-muted);
+    font-size: 13px;
+
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+.welcome-decoration {
+    width: 150px;
+    height: 150px;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+}
+
+.decoration-circle {
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    border: 2px solid rgba(255, 138, 80, 0.4);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 35px rgba(255, 107, 53, 0.2),
+        inset 0 0 30px rgba(255, 107, 53, 0.1);
+}
+
+.decoration-text {
+    color: var(--orange-light);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   6. SUMMARY CARDS
+================================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: var(--surface);
+
+    padding: 23px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+
+    transition: transform 0.2s;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-label {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.card-icon {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: #38251D;
+    color: var(--orange-light);
+
+    font-size: 17px;
+}
+
+.summary-card h2 {
+    font-size: 25px;
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.featured-card {
+    border-color: #70402D;
+
+    background: linear-gradient(
+        135deg,
+        #38251D,
+        #25211F
+    );
+}
+
+
+/* =================================
+   7. DASHBOARD GRID
+================================= */
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.content-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 25px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.section-heading > div > p:last-child {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.heading-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    background: #38251D;
+    color: var(--orange-light);
+
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+
+/* =================================
+   8. LOAN CALCULATOR FORM
+================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    color: #D4D4D4;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    padding: 14px;
+
+    background: var(--surface-light);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 13px;
+}
+
+.form-group input::placeholder {
+    color: #858585;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.12);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.calculate-button {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        100deg,
+        #FF6B35,
+        #FF914D
+    );
+
+    color: #171717;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calculate-button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   9. QUICK OVERVIEW
+================================= */
+
+.overview-content {
+    text-align: center;
+    padding: 20px 8px;
+}
+
+.overview-icon {
+    width: 65px;
+    height: 65px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #FF6B35,
+        #FF914D
+    );
+
+    color: #171717;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.overview-content h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.overview-content p {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.overview-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+
+/* =================================
+   10. ANALYTICS CHART PREVIEW
+================================= */
+
+.analytics-card {
+    margin-bottom: 25px;
+}
+
+.coming-soon {
+    color: var(--orange-light);
+
+    background: #38251D;
+
+    padding: 7px 10px;
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.chart-placeholder {
+    height: 170px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+
+    padding: 20px 15px 0;
+
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.chart-bars {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+.bar {
+    width: 35px;
+
+    background: linear-gradient(
+        180deg,
+        #FF914D,
+        #A94725
+    );
+
+    border-radius: 7px 7px 0 0;
+    opacity: 0.85;
+}
+
+.bar-1 { height: 35%; }
+.bar-2 { height: 55%; }
+.bar-3 { height: 45%; }
+.bar-4 { height: 80%; }
+.bar-5 { height: 65%; }
+.bar-6 { height: 90%; }
+.bar-7 { height: 72%; }
+
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+
+    color: var(--text-muted);
+    font-size: 10px;
+
+    margin-top: 10px;
+}
+
+.chart-note {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-top: 20px;
+}
+
+
+/* =================================
+   11. RESULTS AND FOOTER
+================================= */
+
+.results-card {
+    margin-bottom: 25px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 15px 0;
+
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 750px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 25px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .sidebar-note {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+}
+
+
+/* ==========================================
+   EU LOAN ESTIMATE - DESIGN UPGRADE
+   ORANGE & CHARCOAL DARK DASHBOARD
+========================================== */
+
+/* 1. GLOBAL IMPROVEMENTS */
+
+:root {
+    --background: #121416;
+    --sidebar: #191C20;
+    --surface: #1E2227;
+    --surface-light: #292E35;
+
+    --orange: #F97316;
+    --orange-light: #FB923C;
+
+    --text: #F8FAFC;
+    --text-muted: #9CA3AF;
+
+    --border: #303640;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(249,115,22,0.07), transparent 30%),
+        var(--background);
+    letter-spacing: 0.1px;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    transition: all 0.2s ease;
+}
+
+
+/* 2. SIDEBAR */
+
+.sidebar {
+    background: #191C20;
+    border-right: 1px solid #303640;
+    box-shadow: 8px 0 30px rgba(0,0,0,0.12);
+}
+
+.logo {
+    margin-bottom: 45px;
+}
+
+.logo-icon {
+    box-shadow: 0 5px 18px rgba(249,115,22,0.25);
+}
+
+.logo h2 {
+    letter-spacing: -0.5px;
+}
+
+.nav-link {
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    background: rgba(249,115,22,0.08);
+    transform: translateX(3px);
+}
+
+.nav-link.active {
+    background: linear-gradient(
+        100deg,
+        rgba(249,115,22,0.18),
+        rgba(249,115,22,0.05)
+    );
+    border-color: rgba(249,115,22,0.2);
+    color: var(--orange-light);
+}
+
+
+/* 3. MAIN CONTENT */
+
+.main-content {
+    padding: 35px 42px;
+}
+
+.topbar {
+    margin-bottom: 32px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+}
+
+.status-indicator {
+    background: rgba(34,197,94,0.08);
+    border: 1px solid rgba(34,197,94,0.15);
+    padding: 8px 12px;
+    border-radius: 30px;
+}
+
+
+/* 4. WELCOME SECTION */
+
+.welcome-section {
+    background:
+        radial-gradient(
+            circle at 85% 40%,
+            rgba(249,115,22,0.22),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #27221F, #1E2227);
+
+    border: 1px solid rgba(249,115,22,0.25);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+.welcome-section h1 {
+    letter-spacing: -1px;
+    font-weight: 750;
+}
+
+.welcome-description {
+    max-width: 520px;
+}
+
+
+/* 5. SUMMARY CARDS */
+
+.summary-card {
+    background: linear-gradient(
+        145deg,
+        #22272D,
+        #1B1F24
+    );
+
+    border: 1px solid #303640;
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.summary-card:hover {
+    border-color: rgba(249,115,22,0.4);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.22);
+}
+
+.summary-card h2 {
+    font-size: clamp(20px, 2vw, 27px);
+    letter-spacing: -0.7px;
+}
+
+.featured-card {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(249,115,22,0.17),
+            #22272D 75%
+        );
+
+    border-color: rgba(249,115,22,0.35);
+}
+
+.card-icon {
+    background: rgba(249,115,22,0.13);
+    border: 1px solid rgba(249,115,22,0.15);
+}
+
+
+/* 6. CONTENT CARDS */
+
+.content-card {
+    background: linear-gradient(
+        145deg,
+        #20252B,
+        #1B1F24
+    );
+
+    border: 1px solid #303640;
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.14);
+    transition: border-color 0.2s ease;
+}
+
+.content-card:hover {
+    border-color: #414852;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.section-heading {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+
+/* 7. INPUT FIELDS */
+
+.form-group {
+    gap: 10px;
+}
+
+.form-group label {
+    color: #E5E7EB;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: #171B20;
+    border: 1px solid #363D47;
+    border-radius: 11px;
+
+    min-height: 46px;
+    padding: 13px 15px;
+
+    color: #F8FAFC;
+    font-size: 13px;
+
+    transition: all 0.2s ease;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #59616D;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--orange);
+    background: #1B2026;
+    box-shadow: 0 0 0 3px rgba(249,115,22,0.12);
+}
+
+.form-group select option {
+    background: #20252B;
+    color: white;
+}
+
+
+/* 8. BUTTONS */
+
+.calculate-button {
+    min-height: 48px;
+    border-radius: 11px;
+
+    background: linear-gradient(
+        110deg,
+        #F97316,
+        #FB923C
+    );
+
+    box-shadow: 0 7px 20px rgba(249,115,22,0.15);
+}
+
+.calculate-button:hover {
+    box-shadow: 0 10px 25px rgba(249,115,22,0.25);
+    transform: translateY(-2px);
+}
+
+.secondary-button,
+.toggle-fee-button,
+.edit-fee-button,
+.delete-fee-button {
+    padding: 10px 15px;
+    border-radius: 9px;
+
+    background: #292E35;
+    color: #E5E7EB;
+
+    border: 1px solid #414852;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.secondary-button:hover,
+.toggle-fee-button:hover,
+.edit-fee-button:hover {
+    background: rgba(249,115,22,0.13);
+    border-color: var(--orange);
+    color: var(--orange-light);
+}
+
+.delete-fee-button:hover {
+    background: rgba(239,68,68,0.12);
+    border-color: #EF4444;
+    color: #F87171;
+}
+
+
+/* 9. RESULTS AND FEE CARDS */
+
+.results-card {
+    background: #1B2026;
+    border: 1px solid #343B45;
+    border-radius: 14px;
+
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.results-card h3,
+.results-card h4 {
+    color: #F8FAFC;
+    margin-bottom: 12px;
+}
+
+.results-card p {
+    color: #B8C0CA;
+    font-size: 13px;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.results-card strong {
+    color: var(--orange-light);
+}
+
+.results-card hr {
+    border: none;
+    border-top: 1px solid #363D47;
+    margin: 18px 0;
+}
+
+#feeList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+#feeList .results-card {
+    margin: 0;
+}
+
+#feeList button {
+    margin: 5px 5px 0 0;
+}
+
+
+/* 10. LOAN HISTORY */
+
+.history-card {
+    overflow: hidden;
+}
+
+#historyContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#historyContainer .results-card {
+    margin-bottom: 0;
+}
+
+#clearHistoryButton,
+#resetFeesButton {
+    width: auto;
+    min-width: 120px;
+}
+
+
+/* 11. TABLE DESIGN */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 12px;
+}
+
+thead th {
+    background: #292E35;
+    color: var(--orange-light);
+
+    padding: 14px;
+    text-align: left;
+
+    font-size: 11px;
+    letter-spacing: 0.4px;
+}
+
+tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #343B45;
+    color: #D1D5DB;
+}
+
+tbody tr:hover {
+    background: rgba(249,115,22,0.05);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* 12. COMPARISON */
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.comparison-grid > div {
+    min-width: 0;
+    background: #191E23;
+    border: 1px solid #363D47;
+    border-radius: 13px;
+    padding: 18px;
+}
+
+.comparison-grid h4 {
+    color: var(--orange-light);
+    font-size: 16px;
+}
+
+
+/* 13. ANALYTICS */
+
+.analytics-card {
+    background: linear-gradient(
+        145deg,
+        #20252B,
+        #1B1F24
+    );
+}
+
+.bar {
+    background: linear-gradient(
+        180deg,
+        #FB923C,
+        #C2410C
+    );
+
+    box-shadow: 0 0 15px rgba(249,115,22,0.12);
+}
+
+.coming-soon {
+    border: 1px solid rgba(249,115,22,0.2);
+}
+
+
+/* 14. SETTINGS */
+
+.settings-option {
+    background: #1B2026;
+    border: 1px solid #343B45;
+    border-radius: 15px;
+
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.settings-option h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.settings-option > p {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* 15. FOOTER */
+
+.footer {
+    border-top: 1px solid #303640;
+    margin-top: 30px;
+    padding-top: 22px;
+}
+
+
+/* 16. RESPONSIVE IMPROVEMENTS */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+        padding: 25px;
+    }
+
+    #feeList {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .welcome-section {
+        min-height: 190px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    #clearHistoryButton,
+    #resetFeesButton {
+        width: 100%;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .results-card {
+        overflow-wrap: anywhere;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .history-card,
+    .content-card {
+        overflow-x: auto;
+    }
+
+}
+
+
+/* ==========================================
+   17. FIXED SIDEBAR AND INDEPENDENT SCROLLING
+========================================== */
+
+/* Desktop and tablet */
+@media (min-width: 751px) {
+
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .dashboard {
+        display: block;
+        width: 100%;
+        height: 100vh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: 250px;
+        min-width: 250px;
+        height: 100vh;
+
+        overflow-y: hidden;
+        z-index: 1000;
+    }
+
+    .main-content {
+        width: calc(100% - 250px);
+        height: 100vh;
+
+        margin-left: 250px;
+
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scroll-behavior: smooth;
+    }
+}
+
+/* Medium screens */
+@media (min-width: 751px) and (max-width: 1100px) {
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .main-content {
+        width: calc(100% - 210px);
+        margin-left: 210px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 750px) {
+
+    html,
+    body {
+        height: auto;
+        overflow: auto;
+    }
+
+    .dashboard {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        overflow: visible;
+    }
+
+    .main-content {
+        width: 100%;
+        height: auto;
+        margin-left: 0;
+        overflow: visible;
+    }
+}
+
+
+/* ==========================================
+   18. PAYMENT SCHEDULE EMPTY STATE
+========================================== */
+
+.empty-state-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    padding: 55px 25px;
+    margin-top: 20px;
+
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+}
+
+.empty-state-icon {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 20px;
+    background: rgba(255, 145, 55, 0.12);
+
+    color: #ff963f;
+    font-size: 32px;
+}
+
+.empty-state-card h3 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.empty-state-card p {
+    max-width: 420px;
+    line-height: 1.7;
+    color: #a7a7a7;
+    margin-bottom: 24px;
+}
+
+.empty-state-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    text-decoration: none;
+    width: auto;
+}
+
+/* ==========================================
+   19. LOAN COMPARISON DESIGN
+========================================== */
+
+.comparison-card .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.comparison-card .form-group {
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    transition: border-color 0.25s ease;
+}
+
+.comparison-card .form-group:hover {
+    border-color: rgba(255, 150, 63, 0.4);
+}
+
+.comparison-card .form-group h3 {
+    margin-bottom: 22px;
+    color: #ff963f;
+    font-size: 19px;
+}
+
+.comparison-card .form-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.comparison-card .form-group input,
+.comparison-card .form-group select {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.comparison-card #comparisonForm > .calculate-button {
+    margin-top: 24px;
+}
+
+@media (max-width: 750px) {
+    .comparison-card .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   20. COMPARISON RESULTS DESIGN
+========================================== */
+
+.comparison-results-card {
+    margin-top: 30px;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.comparison-result-panel {
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+}
+
+.comparison-result-panel h4 {
+    color: #ff963f;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.comparison-result-panel p {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: #a7a7a7;
+    font-size: 14px;
+}
+
+.comparison-result-panel p strong {
+    color: #fff;
+    text-align: right;
+}
+
+.comparison-total {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 16px;
+    background: rgba(255, 150, 63, 0.10);
+    border-radius: 12px;
+}
+
+.comparison-total span {
+    color: #ff963f;
+    font-size: 13px;
+}
+
+.comparison-total strong {
+    color: #fff;
+    font-size: 20px;
+}
+
+.final-comparison-panel {
+    margin-top: 25px;
+    padding: 25px;
+    text-align: center;
+    background: rgba(255, 150, 63, 0.07);
+    border: 1px solid rgba(255, 150, 63, 0.2);
+    border-radius: 16px;
+}
+
+.comparison-winner {
+    margin: 12px 0;
+    color: #ff963f;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+@media (max-width: 750px) {
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   21. LOAN CALCULATION RESULTS DESIGN
+========================================== */
+
+.loan-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.loan-result-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+}
+
+.loan-result-item span {
+    color: #a7a7a7;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.loan-result-item strong {
+    color: #fff;
+    font-size: 21px;
+}
+
+.loan-result-item .highlight-value {
+    color: #ff963f;
+    font-size: 25px;
+}
+
+.loan-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.loan-details-list p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #a7a7a7;
+    font-size: 14px;
+}
+
+.loan-details-list strong {
+    color: #fff;
+    text-align: right;
+}
+
+@media (max-width: 750px) {
+    .loan-result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ==========================================
+   22. PAYMENT SCHEDULE DESIGN
+========================================== */
+
+#paymentScheduleContainer .results-card {
+    margin-top: 20px;
+    padding: 28px;
+}
+
+#paymentScheduleContainer h3 {
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 20px;
+}
+
+#paymentScheduleContainer p {
+    margin-bottom: 22px;
+    color: #a7a7a7;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Table container */
+#paymentScheduleContainer .results-card > div {
+    overflow-x: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+}
+
+/* Schedule table */
+#paymentScheduleContainer table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Table heading */
+#paymentScheduleContainer th {
+    padding: 14px 8px;
+    background: rgba(255, 150, 63, 0.10);
+    color: #ff963f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid rgba(255, 150, 63, 0.2);
+}
+
+/* Table cells */
+#paymentScheduleContainer td {
+    padding: 14px 8px;
+    color: #d1d1d1;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Alternating row backgrounds */
+#paymentScheduleContainer tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* Hover effect */
+#paymentScheduleContainer tbody tr:hover {
+    background: rgba(255, 150, 63, 0.07);
+}
+
+/* Highlight payment column */
+#paymentScheduleContainer tbody td:nth-child(2) {
+    color: #ff963f;
+    font-weight: 700;
+}
+
+/* Highlight final balance */
+#paymentScheduleContainer tbody tr:last-child td:last-child {
+    color: #65d69a;
+    font-weight: 700;
+}
+
+/* Remove border from last row */
+#paymentScheduleContainer tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Mobile spacing */
+@media (max-width: 750px) {
+    #paymentScheduleContainer .results-card {
+        padding: 18px;
+    }
+
+    #paymentScheduleContainer th,
+    #paymentScheduleContainer td {
+        padding: 10px 5px;
+        font-size: 10px;
+    }
+}
+
+
+
+/* ==========================================
+   23. PAYMENT ANALYTICS DESIGN
+========================================== */
+
+/* Analytics summary layout */
+.analytics-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+}
+
+/* Summary cards */
+.analytics-summary-card {
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    transition: 0.25s ease;
+}
+
+.analytics-summary-card:hover {
+    border-color: rgba(255, 150, 63, 0.4);
+    transform: translateY(-3px);
+}
+
+.analytics-summary-card h3 {
+    margin-bottom: 13px;
+    color: #a7a7a7;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.analytics-summary-card p {
+    color: #ff963f;
+    font-size: 21px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Chart section */
+.analytics-chart-section {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+}
+
+.analytics-chart-section h3 {
+    margin-bottom: 10px;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.analytics-chart-section > p {
+    margin-bottom: 25px;
+    color: #a7a7a7;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Individual loan chart rows */
+.analytics-loan-row {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+}
+
+.analytics-loan-row:last-child {
+    margin-bottom: 0;
+}
+
+.analytics-loan-row h4 {
+    margin-bottom: 16px;
+    color: #ff963f;
+    font-size: 15px;
+}
+
+.analytics-loan-row p {
+    margin: 12px 0 8px;
+    color: #c4c4c4;
+    font-size: 13px;
+}
+
+/* Chart bar background */
+.analytics-bar-background {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+}
+
+/* Chart bars */
+.analytics-bar {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.borrowed-bar {
+    background: #ff963f;
+}
+
+.repayment-bar {
+    background: linear-gradient(
+        90deg,
+        #ff963f,
+        #ffbd78
+    );
+}
+
+/* Empty analytics messages */
+#analyticsSummary > p,
+#loanAnalyticsChart > p {
+    padding: 25px;
+    color: #a7a7a7;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .analytics-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .analytics-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-chart-section {
+        padding: 17px;
+    }
+
+    .analytics-summary-card {
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================
+   24. LOAN HISTORY DESIGN
+========================================== */
+
+/* History table container */
+#historyContainer {
+    margin-top: 25px;
+}
+
+/* Table wrapper */
+#historyContainer > div {
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+}
+
+/* History table */
+#historyContainer table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Table headings */
+#historyContainer th {
+    padding: 18px 16px;
+    background: rgba(255, 150, 63, 0.10);
+    color: #ff963f;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255, 150, 63, 0.2);
+}
+
+/* Table data */
+#historyContainer td {
+    padding: 16px;
+    color: #d1d1d1;
+    font-size: 13px;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Alternating rows */
+#historyContainer tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* Hover effect */
+#historyContainer tbody tr:hover {
+    background: rgba(255, 150, 63, 0.06);
+}
+
+/* Total repayment column */
+#historyContainer tbody td:nth-child(6) {
+    color: #ff963f;
+    font-weight: 700;
+}
+
+/* Delete button */
+.delete-history-button {
+    padding: 8px 14px;
+    color: #ff7777;
+    background: rgba(255, 80, 80, 0.08);
+    border: 1px solid rgba(255, 80, 80, 0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-history-button:hover {
+    color: #ffffff;
+    background: rgba(255, 80, 80, 0.75);
+    border-color: rgba(255, 80, 80, 0.75);
+}
+
+/* Clear history button */
+#clearHistoryButton {
+    padding: 11px 18px;
+    color: #ff8585;
+    background: rgba(255, 80, 80, 0.07);
+    border: 1px solid rgba(255, 80, 80, 0.2);
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#clearHistoryButton:hover {
+    color: #ffffff;
+    background: rgba(255, 80, 80, 0.75);
+}
+
+/* Mobile spacing */
+@media (max-width: 750px) {
+    #historyContainer th,
+    #historyContainer td {
+        padding: 13px;
+    }
+
+    #clearHistoryButton {
+        padding: 9px 13px;
+    }
+}
+
+
+/* ==========================================
+   25. SETTINGS AND FEE MANAGEMENT DESIGN
+========================================== */
+
+/* Settings option cards */
+.settings-option {
+    margin-top: 22px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+}
+
+/* Settings headings */
+.settings-option h3 {
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.settings-option > p {
+    margin-bottom: 22px;
+    color: #a7a7a7;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Settings divider */
+.settings-option hr {
+    margin: 25px 0;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Fee form */
+#feeForm {
+    margin-top: 25px;
+}
+
+#feeForm .form-group {
+    margin-bottom: 20px;
+}
+
+#feeForm label {
+    display: block;
+    margin-bottom: 9px;
+    color: #d1d1d1;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#feeForm input,
+#feeForm select {
+    width: 100%;
+    padding: 13px 15px;
+    color: #ffffff;
+    background: #252525;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#feeForm input:focus,
+#feeForm select:focus {
+    border-color: #ff963f;
+}
+
+#feeForm .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Fee list */
+#feeList {
+    margin-top: 25px;
+}
+
+#feeList > .results-card {
+    margin-bottom: 16px;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+}
+
+#feeList h4 {
+    margin-bottom: 16px;
+    color: #ff963f;
+    font-size: 17px;
+}
+
+#feeList p {
+    margin-bottom: 12px;
+    color: #b8b8b8;
+    font-size: 13px;
+}
+
+/* Fee management buttons */
+#feeList button {
+    margin: 8px 6px 0 0;
+    padding: 9px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Edit button */
+.edit-fee-button {
+    color: #ff963f;
+    background: rgba(255, 150, 63, 0.10);
+    border: 1px solid rgba(255, 150, 63, 0.25);
+}
+
+/* Enable / Disable button */
+.toggle-fee-button {
+    color: #79c9ff;
+    background: rgba(70, 160, 255, 0.09);
+    border: 1px solid rgba(70, 160, 255, 0.2);
+}
+
+/* Delete button */
+.delete-fee-button {
+    color: #ff8585;
+    background: rgba(255, 80, 80, 0.08);
+    border: 1px solid rgba(255, 80, 80, 0.2);
+}
+
+/* Button hover effects */
+#feeList button:hover {
+    filter: brightness(1.3);
+    transform: translateY(-2px);
+}
+
+/* Reset fees button */
+#resetFeesButton {
+    margin-top: 20px;
+    padding: 12px 18px;
+    color: #ff8585;
+    background: rgba(255, 80, 80, 0.07);
+    border: 1px solid rgba(255, 80, 80, 0.2);
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#resetFeesButton:hover {
+    color: #ffffff;
+    background: rgba(255, 80, 80, 0.75);
+}
+
+/* Mobile layout */
+@media (max-width: 750px) {
+    .settings-option {
+        padding: 18px;
+    }
+
+    #feeForm .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    #feeList button {
+        margin-bottom: 7px;
+    }
+}
+
+
+/* ==========================================
+   26. RESTORE LOAN RECORDS FILE INPUT
+========================================== */
+
+#importLoansFile {
+    width: 100%;
+    padding: 12px;
+    color: #b8b8b8;
+    background: #252525;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* Choose File button */
+#importLoansFile::file-selector-button {
+    margin-right: 14px;
+    padding: 10px 16px;
+    color: #1b1b1b;
+    background: #ff963f;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#importLoansFile::file-selector-button:hover {
+    background: #ffad68;
+}
+
+/* File input focus */
+#importLoansFile:focus {
+    outline: none;
+    border-color: #ff963f;
+}
