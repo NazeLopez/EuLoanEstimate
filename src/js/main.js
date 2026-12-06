@@ -62,44 +62,46 @@ function renderPaymentSchedule(schedule) {
         </tr>
     `).join("");
 
-    paymentScheduleContainer.innerHTML = `
+   
+paymentScheduleContainer.innerHTML = `
 
-        <div class="results-card">
+    <div class="results-card">
 
-            <h3>Monthly Payment Breakdown</h3>
+        <h3>Monthly Payment Breakdown</h3>
 
-            <p>
-                Here is the complete payment schedule
-                for your latest loan calculation.
-            </p>
+        <p>
+            Here is the complete payment schedule
+            for your latest loan calculation.
+        </p>
 
-            <div style="overflow-x: auto;">
+        <div class="schedule-table-wrapper">
 
-                <table>
+            <table class="schedule-table">
 
-                    <thead>
-                        <tr>
-                            <th>Month</th>
-                            <th>Payment</th>
-                            <th>Principal</th>
-                            <th>Interest</th>
-                            <th>Monthly Fee</th>
-                            <th>Remaining Balance</th>
-                        </tr>
-                    </thead>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Payment</th>
+                        <th>Principal</th>
+                        <th>Interest</th>
+                        <th>Monthly Fee</th>
+                        <th>Remaining Balance</th>
+                    </tr>
+                </thead>
 
-                    <tbody>
-                        ${scheduleRows}
-                    </tbody>
+                <tbody>
+                    ${scheduleRows}
+                </tbody>
 
-                </table>
-
-            </div>
+            </table>
 
         </div>
 
-    `;
+    </div>
+
+`;
 }
+
 
 // ========================================
 // DASHBOARD ELEMENTS

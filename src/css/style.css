@@ -2799,3 +2799,105 @@ tbody tr:last-child td {
         margin-top: 12px;
     }
 }
+
+
+
+/* PAYMENT SCHEDULE MOBILE TABLE FIX */
+
+#paymentScheduleContainer .schedule-table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+#paymentScheduleContainer .schedule-table {
+    display: table;
+    width: max-content;
+    min-width: 700px;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+#paymentScheduleContainer .schedule-table th,
+#paymentScheduleContainer .schedule-table td {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    min-width: 75px;
+    padding: 12px 10px;
+}
+
+/* FIX: PAYMENT SCHEDULE MOBILE TABLE */
+
+#paymentScheduleContainer .schedule-table {
+    min-width: 700px !important;
+    width: 700px !important;
+    table-layout: auto;
+}
+
+#paymentScheduleContainer .schedule-table th,
+#paymentScheduleContainer .schedule-table td {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    min-width: 75px;
+    padding: 12px 10px;
+}
+
+
+/* ==========================================
+   FINAL MOBILE SCROLL FIX
+========================================== */
+
+@media (max-width: 750px) {
+
+    /* Allow the page to scroll vertically */
+    html,
+    body {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .dashboard,
+    .main-content {
+        height: auto;
+        overflow: visible;
+    }
+
+    /* Prevent cards from trapping vertical scrolling */
+    .content-card,
+    .history-card {
+        overflow: visible;
+    }
+
+    /* Keep the payment schedule table in its own
+       horizontally scrollable container */
+    #paymentScheduleContainer .results-card > div {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Keep all schedule columns wide enough to scroll */
+    #paymentScheduleContainer .schedule-table {
+        display: table;
+        width: 700px !important;
+        min-width: 700px !important;
+        table-layout: auto;
+    }
+
+    #paymentScheduleContainer .schedule-table th,
+    #paymentScheduleContainer .schedule-table td {
+        white-space: nowrap !important;
+        min-width: 75px;
+    }
+}

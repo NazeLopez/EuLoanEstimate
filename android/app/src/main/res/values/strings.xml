@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EuLoanEstimate</string>
+    <string name="title_activity_main">EuLoanEstimate</string>
+    <string name="package_name">com.nazelopez.euloanestimate</string>
+    <string name="custom_url_scheme">com.nazelopez.euloanestimate</string>
+</resources>
