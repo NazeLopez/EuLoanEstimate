@@ -265,6 +265,32 @@ body {
         );
 
     border: 1px solid #493027;
+
+
+/* MOBILE WELCOME SECTION */
+    @media (max-width: 750px) {
+
+    .welcome-section {
+        min-height: 190px;
+        padding: 25px 22px;
+        margin-bottom: 18px;
+        border-radius: 16px;
+        gap: 10px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+        line-height: 1.3;
+    }
+
+    .welcome-decoration {
+        width: 95px;
+        height: 95px;
+        min-width: 95px;
+        font-size: 10px;
+    }
+    }
+
 }
 
 .eyebrow {
@@ -727,65 +753,6 @@ body {
     }
 }
 
-
-@media (max-width: 750px) {
-
-    .dashboard {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-        padding: 20px;
-    }
-
-    .logo {
-        margin-bottom: 25px;
-    }
-
-    .sidebar nav {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .sidebar-bottom {
-        margin-top: 15px;
-    }
-
-    .sidebar-note {
-        display: none;
-    }
-
-    .main-content {
-        padding: 20px;
-    }
-
-    .summary-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .welcome-section {
-        padding: 25px;
-    }
-
-    .welcome-section h1 {
-        font-size: 25px;
-    }
-
-    .welcome-decoration {
-        display: none;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .footer {
-        flex-direction: column;
-    }
-}
 
 
 /* ==========================================
@@ -2271,4 +2238,564 @@ tbody tr:last-child td {
 #importLoansFile:focus {
     outline: none;
     border-color: #ff963f;
+}
+
+
+/* MOBILE BOTTOM NAVIGATION */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 750px) {
+
+    /* Hide the desktop sidebar on mobile */
+    .sidebar {
+        display: none;
+    }
+
+    /* Let the main content use the full screen */
+    .dashboard {
+        display: block;
+        width: 100%;
+    }
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        box-sizing: border-box;
+        padding-bottom: 100px;
+    }
+
+    /* Fixed bottom navigation */
+   
+    .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(65px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    background: #202428;
+    border-top: 1px solid #383E43;
+    justify-content: space-around;
+    align-items: center;
+    padding: 5px 8px env(safe-area-inset-bottom);
+    z-index: 9999;
+    }
+
+
+    /* Navigation icons */
+    .mobile-nav-link {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1;
+        height: 100%;
+        color: #AEB5BC;
+        text-decoration: none;
+        font-size: 23px;
+        border-radius: 10px;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-nav-link:active,
+    .mobile-nav-link:hover {
+        color: var(--orange);
+        background: #30363C;
+    }
+
+    /* Hide desktop navigation on mobile */
+    .mobile-nav-link::after {
+        content: attr(title);
+        position: absolute;
+        bottom: 72px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #30363C;
+        color: white;
+        font-size: 11px;
+        padding: 7px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+        .mobile-nav-link:hover::after,
+        .mobile-nav-link.show-label::after {
+            opacity: 1;
+        }
+
+        /* ACTIVE MOBILE NAVIGATION ICON */
+.mobile-nav-link.active {
+    color: var(--orange);
+    background: #30363C;
+}
+
+.mobile-nav-link.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 22px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 0 0 5px 5px;
+}
+}
+
+
+/* MOBILE SUMMARY CARDS */
+@media (max-width: 750px) {
+
+    .summary-card {
+        padding: 18px;
+        border-radius: 14px;
+        margin-bottom: 2px;
+    }
+
+    .summary-card h3 {
+        font-size: 13px;
+    }
+
+    .summary-card p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+
+
+/* MOBILE LOAN CALCULATOR */
+@media (max-width: 750px) {
+
+    .calculator-card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .section-heading {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .heading-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 20px;
+    }
+
+    #loanForm {
+        width: 100%;
+    }
+
+    #loanForm .form-group {
+        width: 100%;
+        margin-bottom: 18px;
+    }
+
+    #loanForm label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+    }
+
+    #loanForm input,
+    #loanForm select {
+        width: 100%;
+        min-height: 46px;
+        box-sizing: border-box;
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    #loanForm .form-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .calculate-button {
+        width: 100%;
+        min-height: 48px;
+        justify-content: center;
+        font-size: 14px;
+    }
+}
+
+
+/* MOBILE LOAN COMPARISON */
+@media (max-width: 750px) {
+
+    .comparison-card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .comparison-card .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .comparison-card .section-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    #comparisonForm {
+        width: 100%;
+    }
+
+    #comparisonForm .form-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #comparisonForm .form-group {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    #comparisonForm .form-group h3 {
+        font-size: 16px;
+        margin-top: 0;
+        margin-bottom: 15px;
+        color: var(--orange);
+    }
+
+    #comparisonForm label {
+        display: block;
+        font-size: 12px;
+        margin: 12px 0 7px;
+    }
+
+    #comparisonForm input,
+    #comparisonForm select {
+        display: block;
+        width: 100%;
+        min-height: 45px;
+        box-sizing: border-box;
+        padding: 11px;
+        font-size: 14px;
+    }
+
+    #comparisonForm .calculate-button {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 15px;
+    }
+
+    #comparisonResults {
+        width: 100%;
+        margin-top: 20px;
+        box-sizing: border-box;
+    }
+
+    #comparisonResults .empty-state-card {
+        padding: 20px 15px;
+        text-align: center;
+    }
+}
+
+
+/* MOBILE PAYMENT SCHEDULE */
+@media (max-width: 750px) {
+    .schedule-card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    #paymentScheduleContainer {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    #paymentScheduleContainer .empty-state-card {
+        padding: 22px 15px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    #paymentScheduleContainer .empty-state-icon {
+        font-size: 32px;
+    }
+
+    #paymentScheduleContainer h3 {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    #paymentScheduleContainer p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    #paymentScheduleContainer .calculate-button {
+        width: 100%;
+        min-height: 48px;
+        justify-content: center;
+        box-sizing: border-box;
+        font-size: 13px;
+    }
+}
+
+
+/* MOBILE LOAN HISTORY */
+@media (max-width: 750px) {
+    .history-card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .history-card .section-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .history-card .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .history-card .section-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    #clearHistoryButton {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    #historyContainer {
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        box-sizing: border-box;
+    }
+
+    #historyContainer p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
+
+/* MOBILE PAYMENT ANALYTICS */
+@media (max-width: 750px) {
+    .analytics-card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .analytics-card .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .analytics-card .section-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    #analyticsSummary {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    #analyticsSummary p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .analytics-chart-section {
+        width: 100%;
+        min-width: 0;
+        margin-top: 20px;
+        padding: 15px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .analytics-chart-section h3 {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .analytics-chart-section p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    #loanAnalyticsChart {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        box-sizing: border-box;
+    }
+
+    #loanAnalyticsChart canvas,
+    #loanAnalyticsChart svg {
+        max-width: 100%;
+    }
+}
+
+
+/* MOBILE LOAN RESULTS */
+@media (max-width: 750px) {
+    .results-card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .results-card .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .results-card .section-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .results-card > div:not(.section-heading) {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .results-card table {
+        width: 100%;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .results-card canvas,
+    .results-card svg {
+        max-width: 100%;
+    }
+}
+
+
+/* MOBILE SETTINGS */
+@media (max-width: 750px) {
+    .settings-card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .settings-card .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .settings-card .section-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .settings-option {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 15px;
+        margin: 18px 0;
+        border-radius: 12px;
+    }
+
+    .settings-option h3 {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .settings-option p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .settings-option .calculate-button,
+    .settings-option .secondary-button {
+        width: 100%;
+        min-height: 46px;
+        justify-content: center;
+        box-sizing: border-box;
+        font-size: 13px;
+    }
+
+    #importLoansFile {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 12px 0;
+        box-sizing: border-box;
+        font-size: 12px;
+    }
+
+    #feeForm {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #feeForm .form-group {
+        width: 100%;
+        margin-bottom: 16px;
+        box-sizing: border-box;
+    }
+
+    #feeForm .form-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    #feeForm label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 12px;
+    }
+
+    #feeForm input,
+    #feeForm select {
+        width: 100%;
+        min-height: 45px;
+        padding: 11px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    #feeList {
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        box-sizing: border-box;
+    }
+
+    #feeList p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    #resetFeesButton {
+        width: 100%;
+        margin-top: 12px;
+    }
 }

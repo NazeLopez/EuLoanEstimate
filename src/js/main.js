@@ -1085,3 +1085,65 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
             });
     });
 }
+
+
+// MOBILE NAVIGATION LONG-PRESS
+const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+mobileNavLinks.forEach((link) => {
+    let pressTimer;
+
+    link.addEventListener("pointerdown", () => {
+        pressTimer = setTimeout(() => {
+            link.classList.add("show-label");
+        }, 500);
+    });
+
+    const stopPress = () => {
+        clearTimeout(pressTimer);
+    };
+
+    link.addEventListener("pointerup", stopPress);
+    link.addEventListener("pointerleave", stopPress);
+    link.addEventListener("pointercancel", stopPress);
+
+    link.addEventListener("click", () => {
+        link.classList.remove("show-label");
+    });
+});
+
+
+// MOBILE NAVIGATION SCROLL TRACKING
+const mobileSectionObserver = new IntersectionObserver(
+    (entries) => {
+        const visibleSections = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibleSections.length > 0) {
+            const currentSectionId = visibleSections[0].target.id;
+
+            mobileNavLinks.forEach((link) => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === `#${currentSectionId}`
+                );
+            });
+        }
+    },
+    {
+        root: null,
+        rootMargin: "-15% 0px -60% 0px",
+        threshold: [0, 0.1, 0.25, 0.5]
+    }
+);
+
+// Observe each section connected to a navigation icon
+mobileNavLinks.forEach((link) => {
+    const sectionId = link.getAttribute("href");
+    const section = document.querySelector(sectionId);
+
+    if (section) {
+        mobileSectionObserver.observe(section);
+    }
+});
